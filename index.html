@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { background: #000; color: #fff; text-align: center; }
+        canvas { border: 2px solid #ff0000; background: #111; margin: 20px auto; display: block; }
+        button { padding: 15px; font-size: 20px; background: #333; color: #fff; border: 1px solid #fff; }
+    </style>
+</head>
+<body>
+    <h1>SUKUNA SNAKE 🐍</h1>
+    <canvas id="game" width="300" height="300"></canvas>
+    <br>
+    <button onclick="dir='UP'">🔼</button><br>
+    <button onclick="dir='LEFT'">◀️</button>
+    <button onclick="dir='DOWN'">🔽</button>
+    <button onclick="dir='RIGHT'">▶️</button>
+    <script>
+        const c = document.getElementById("game").getContext("2d");
+        let s=[{x:10,y:10}], f={x:15,y:15}, dir="RIGHT";
+        function loop() {
+            let h={x:s[0].x, y:s[0].y};
+            if(dir=="UP") h.y--; if(dir=="DOWN") h.y++; if(dir=="LEFT") h.x--; if(dir=="RIGHT") h.x++;
+            if(h.x==f.x && h.y==f.y) f={x:Math.floor(Math.random()*15),y:Math.floor(Math.random()*15)}; else s.pop();
+            s.unshift(h);
+            c.fillStyle="#111"; c.fillRect(0,0,300,300);
+            c.fillStyle="red"; c.fillRect(f.x*20, f.y*20, 18, 18);
+            c.fillStyle="lime"; s.forEach(p=>c.fillRect(p.x*20, p.y*20, 18, 18));
+            setTimeout(loop, 150);
+        }
+        loop();
+    </script>
+</body>
+</html>
+
